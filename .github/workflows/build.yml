@@ -11,6 +11,7 @@ jobs:
         mkdir -p app/src/main/java/com/example/locker
         mkdir -p app/src/main/res/xml
         mkdir -p .github/workflows
+        mkdir -p gradle/wrapper
         
     - name: Create settings.gradle
       run: |
@@ -186,9 +187,13 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
-    - name: Setup Gradle Wrapper
+    - name: Download Gradle Wrapper
       run: |
-        gradle wrapper --gradle-version 7.5
+        mkdir -p gradle/wrapper
+        curl -sL https://github.com/gradle/gradle/raw/v7.5.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+        echo "distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip" > gradle/wrapper/gradle-wrapper.properties
+        curl -sL https://raw.githubusercontent.com/gradle/gradle/v7.5.0/gradlew -o gradlew
+        chmod +x gradlew
 
     - name: Build with Gradle
       run: ./gradlew assembleDebug
