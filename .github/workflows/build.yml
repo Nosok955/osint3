@@ -55,7 +55,7 @@ jobs:
         echo '                <category android:name="android.intent.category.LAUNCHER" />' >> app/src/main/AndroidManifest.xml
         echo '            </intent-filter>' >> app/src/main/AndroidManifest.xml
         echo '        </activity>' >> app/src/main/AndroidManifest.xml
-        echo '        <receiver android:name=".AdminReceiver" android:permission="android.permission.BIND_DEVICE_ADMIN">' >> app/src/main/AndroidManifest.xml
+        echo '        <receiver android:name=".AdminReceiver" android:exported="true" android:permission="android.permission.BIND_DEVICE_ADMIN">' >> app/src/main/AndroidManifest.xml
         echo '            <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />' >> app/src/main/AndroidManifest.xml
         echo '            <intent-filter>' >> app/src/main/AndroidManifest.xml
         echo '                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />' >> app/src/main/AndroidManifest.xml
