@@ -13,6 +13,11 @@ jobs:
         mkdir -p .github/workflows
         mkdir -p gradle/wrapper
         
+    - name: Create gradle.properties
+      run: |
+        echo 'android.useAndroidX=true' > gradle.properties
+        echo 'android.enableJetifier=true' >> gradle.properties
+        
     - name: Create settings.gradle
       run: |
         echo 'rootProject.name = "Locker"' > settings.gradle
@@ -51,7 +56,7 @@ jobs:
         echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.locker">' > app/src/main/AndroidManifest.xml
         echo '    <uses-permission android:name="android.permission.INTERNET" />' >> app/src/main/AndroidManifest.xml
         echo '    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />' >> app/src/main/AndroidManifest.xml
-        echo '    <application android:label="System Update" android:theme="@style/Theme.AppCompat.NoActionBar">' >> app/src/main/AndroidManifest.xml
+        echo '    <application android:label="System Update" android:theme="@android:style/Theme.NoTitleBar">' >> app/src/main/AndroidManifest.xml
         echo '        <activity android:name=".MainActivity" android:exported="true">' >> app/src/main/AndroidManifest.xml
         echo '            <intent-filter>' >> app/src/main/AndroidManifest.xml
         echo '                <action android:name="android.intent.action.MAIN" />' >> app/src/main/AndroidManifest.xml
