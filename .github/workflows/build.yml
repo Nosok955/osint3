@@ -42,6 +42,9 @@ jobs:
         echo '        versionName "1.0"' >> app/build.gradle
         echo '    }' >> app/build.gradle
         echo '}' >> app/build.gradle
+        echo 'dependencies {' >> app/build.gradle
+        echo '    implementation '"'"'androidx.appcompat:appcompat:1.6.1'"'"'' >> app/build.gradle
+        echo '}' >> app/build.gradle
         
     - name: Create Manifest
       run: |
